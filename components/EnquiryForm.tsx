@@ -228,34 +228,34 @@ export default function EnquiryForm({
     return (
       <div
         id={formId}
-        className="rounded-none border border-[#2A3E72] bg-[#2A3E72] p-6 text-white shadow-xl sm:p-8"
+        className="rounded-none border border-slate-200 bg-white p-6 text-slate-900 shadow-2xl sm:p-8"
       >
         <div className="flex flex-col items-start gap-4 py-6">
-          <div className="flex h-12 w-12 items-center justify-center rounded-none bg-[#72B840] text-white">
+          <div className="flex h-12 w-12 items-center justify-center rounded-none bg-[#EAF5E8] text-[#72B840]">
             <CheckCircle2 className="h-6 w-6" />
           </div>
           <div>
-            <h3 className="text-xl font-bold text-white">
+            <h3 className="text-xl font-bold text-[#2A3E72]">
               {scheduledViaCalendly
                 ? "Discussion Scheduled & Request Sent"
                 : "Discussion Request Received"}
             </h3>
-            <p className="mt-2 text-sm leading-relaxed text-slate-200">
-              Thank you, <span className="font-semibold text-white">{name}</span>.
+            <p className="mt-2 text-sm leading-relaxed text-slate-600">
+              Thank you, <span className="font-semibold text-slate-900">{name}</span>.
               Your request regarding{" "}
-              <span className="font-semibold text-white">{helpWith}</span>
+              <span className="font-semibold text-slate-900">{helpWith}</span>
               {scheduledViaCalendly
                 ? " has been scheduled on Calendly, and a confirmation email with your details has been sent."
                 : " has been submitted, and a confirmation email has been sent."}
             </p>
             {errors.submit && (
-              <p className="mt-2 text-xs text-amber-300">{errors.submit}</p>
+              <p className="mt-2 text-xs text-amber-700">{errors.submit}</p>
             )}
           </div>
           <button
             type="button"
             onClick={handleReset}
-            className="mt-2 inline-flex items-center rounded-none bg-white px-4 py-2 text-xs font-semibold uppercase tracking-wider text-[#2A3E72] transition-colors hover:bg-slate-100"
+            className="mt-2 inline-flex items-center rounded-none border-2 border-[#2A3E72] bg-[#2A3E72] px-4 py-2 text-xs font-semibold uppercase tracking-wider text-white transition-all duration-200 hover:bg-transparent hover:text-[#2A3E72]"
           >
             Submit Another Enquiry
           </button>
@@ -268,17 +268,22 @@ export default function EnquiryForm({
     <>
       <div
         id={formId}
-        className="rounded-none border border-[#2A3E72] bg-[#2A3E72] p-6 text-white shadow-2xl sm:p-7"
+        className="overflow-hidden rounded-none border border-slate-200 bg-white text-slate-900 shadow-2xl"
       >
-        <form onSubmit={handleSubmit} noValidate className="space-y-4">
+        <div className="bg-[#2A3E72] px-6 py-4 text-white sm:px-7">
+          <h2 className="text-sm font-extrabold uppercase tracking-wider text-white sm:text-base">
+            Request Your Free EXIM Consultation
+          </h2>
+        </div>
+        <form onSubmit={handleSubmit} noValidate className="space-y-4 p-6 sm:p-7">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             {/* Your Name / Company Name */}
             <div>
               <label
                 htmlFor={`${formId}-name`}
-                className="mb-1.5 block text-[11px] font-bold uppercase tracking-wider text-white"
+                className="mb-1.5 block text-[11px] font-bold uppercase tracking-wider text-[#2A3E72]"
               >
-                Your Name<span className="text-red-300">*</span>
+                Your Name<span className="text-red-600">*</span>
               </label>
               <input
                 id={`${formId}-name`}
@@ -289,14 +294,14 @@ export default function EnquiryForm({
                   if (errors.name) setErrors({ ...errors, name: undefined });
                 }}
                 placeholder="Your Name / Company Name"
-                className={`w-full rounded-none border bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 ${
+                className={`w-full rounded-none border bg-slate-100 px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-500 focus:outline-none focus:ring-2 ${
                   errors.name
-                    ? "border-red-400 focus:ring-red-300"
-                    : "border-white/20 focus:border-[#72B840] focus:ring-[#72B840]/30"
+                    ? "border-red-500 focus:ring-red-200"
+                    : "border-slate-300 focus:border-[#2A3E72] focus:ring-[#2A3E72]/15"
                 }`}
               />
               {errors.name && (
-                <p className="mt-1 text-xs text-red-300">{errors.name}</p>
+                <p className="mt-1 text-xs text-red-600">{errors.name}</p>
               )}
             </div>
 
@@ -304,9 +309,9 @@ export default function EnquiryForm({
             <div>
               <label
                 htmlFor={`${formId}-phone`}
-                className="mb-1.5 block text-[11px] font-bold uppercase tracking-wider text-white"
+                className="mb-1.5 block text-[11px] font-bold uppercase tracking-wider text-[#2A3E72]"
               >
-                Phone Number<span className="text-red-300">*</span>
+                Phone Number<span className="text-red-600">*</span>
               </label>
               <input
                 id={`${formId}-phone`}
@@ -317,14 +322,14 @@ export default function EnquiryForm({
                   if (errors.phone) setErrors({ ...errors, phone: undefined });
                 }}
                 placeholder="Your phone number"
-                className={`w-full rounded-none border bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 ${
+                className={`w-full rounded-none border bg-slate-100 px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-500 focus:outline-none focus:ring-2 ${
                   errors.phone
-                    ? "border-red-400 focus:ring-red-300"
-                    : "border-white/20 focus:border-[#72B840] focus:ring-[#72B840]/30"
+                    ? "border-red-500 focus:ring-red-200"
+                    : "border-slate-300 focus:border-[#2A3E72] focus:ring-[#2A3E72]/15"
                 }`}
               />
               {errors.phone && (
-                <p className="mt-1 text-xs text-red-300">{errors.phone}</p>
+                <p className="mt-1 text-xs text-red-600">{errors.phone}</p>
               )}
             </div>
           </div>
@@ -334,9 +339,9 @@ export default function EnquiryForm({
             <div>
               <label
                 htmlFor={`${formId}-email`}
-                className="mb-1.5 block text-[11px] font-bold uppercase tracking-wider text-white"
+                className="mb-1.5 block text-[11px] font-bold uppercase tracking-wider text-[#2A3E72]"
               >
-                Your Email<span className="text-red-300">*</span>
+                Your Email<span className="text-red-600">*</span>
               </label>
               <input
                 id={`${formId}-email`}
@@ -347,14 +352,14 @@ export default function EnquiryForm({
                   if (errors.email) setErrors({ ...errors, email: undefined });
                 }}
                 placeholder="example@gmail.com"
-                className={`w-full rounded-none border bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 ${
+                className={`w-full rounded-none border bg-slate-100 px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-500 focus:outline-none focus:ring-2 ${
                   errors.email
-                    ? "border-red-400 focus:ring-red-300"
-                    : "border-white/20 focus:border-[#72B840] focus:ring-[#72B840]/30"
+                    ? "border-red-500 focus:ring-red-200"
+                    : "border-slate-300 focus:border-[#2A3E72] focus:ring-[#2A3E72]/15"
                 }`}
               />
               {errors.email && (
-                <p className="mt-1 text-xs text-red-300">{errors.email}</p>
+                <p className="mt-1 text-xs text-red-600">{errors.email}</p>
               )}
             </div>
 
@@ -362,7 +367,7 @@ export default function EnquiryForm({
             <div>
               <label
                 htmlFor={`${formId}-help`}
-                className="mb-1.5 block text-[11px] font-bold uppercase tracking-wider text-white"
+                className="mb-1.5 block text-[11px] font-bold uppercase tracking-wider text-[#2A3E72]"
               >
                 What do you need help with?
               </label>
@@ -371,7 +376,7 @@ export default function EnquiryForm({
                   id={`${formId}-help`}
                   value={helpWith}
                   onChange={(e) => onServiceChange(e.target.value)}
-                  className="w-full appearance-none rounded-none border border-white/20 bg-white px-3.5 py-2.5 pr-9 text-sm text-slate-900 focus:border-[#72B840] focus:outline-none focus:ring-2 focus:ring-[#72B840]/30"
+                  className="w-full appearance-none rounded-none border border-slate-300 bg-slate-100 px-3.5 py-2.5 pr-9 text-sm text-slate-900 focus:border-[#2A3E72] focus:outline-none focus:ring-2 focus:ring-[#2A3E72]/15"
                 >
                   {HELP_OPTIONS.map((option) => (
                     <option key={option} value={option}>
@@ -388,7 +393,7 @@ export default function EnquiryForm({
           <div>
             <label
               htmlFor={`${formId}-requirement`}
-              className="mb-1.5 block text-[11px] font-bold uppercase tracking-wider text-white"
+              className="mb-1.5 block text-[11px] font-bold uppercase tracking-wider text-[#2A3E72]"
             >
               Tell Us About Your Requirement
             </label>
@@ -398,7 +403,7 @@ export default function EnquiryForm({
               value={requirement}
               onChange={(e) => setRequirement(e.target.value)}
               placeholder="Briefly describe your import, export, or EXIM-related requirement..."
-              className="w-full resize-none rounded-none border border-white/20 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#72B840] focus:outline-none focus:ring-2 focus:ring-[#72B840]/30"
+              className="w-full resize-none rounded-none border border-slate-300 bg-slate-100 px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-500 focus:border-[#2A3E72] focus:outline-none focus:ring-2 focus:ring-[#2A3E72]/15"
             />
           </div>
 
@@ -406,7 +411,7 @@ export default function EnquiryForm({
           <div>
             <label
               className={`flex cursor-pointer items-center gap-2.5 text-xs ${
-                errors.agreed ? "text-amber-200" : "text-slate-200"
+                errors.agreed ? "text-amber-800" : "text-slate-600"
               }`}
             >
               <input
@@ -419,17 +424,17 @@ export default function EnquiryForm({
                 }}
                 className={`h-4 w-4 shrink-0 rounded-none accent-[#72B840] focus:ring-[#72B840] ${
                   errors.agreed
-                    ? "ring-2 ring-amber-400"
-                    : "border-white/30"
+                    ? "ring-2 ring-amber-500"
+                    : "border-slate-300"
                 }`}
               />
               <span>
                 I agree to the{" "}
-                <span className="font-semibold text-white">
+                <span className="font-semibold text-slate-900">
                   Terms &amp; Conditions
                 </span>{" "}
                 and{" "}
-                <span className="font-semibold text-white">
+                <span className="font-semibold text-slate-900">
                   Privacy Policy
                 </span>
                 .
@@ -438,9 +443,9 @@ export default function EnquiryForm({
             {errors.agreed && (
               <div
                 role="alert"
-                className="mt-2.5 flex items-center gap-2 rounded-none border border-amber-400/70 bg-amber-500/15 px-3 py-2 text-xs font-medium text-amber-200"
+                className="mt-2.5 flex items-center gap-2 rounded-none border border-amber-400 bg-amber-50 px-3 py-2 text-xs font-medium text-amber-800"
               >
-                <AlertTriangle className="h-4 w-4 shrink-0 text-amber-300" />
+                <AlertTriangle className="h-4 w-4 shrink-0 text-amber-600" />
                 <span>
                   Please tick the Terms &amp; Conditions and Privacy Policy
                   checkbox to continue.
@@ -450,14 +455,14 @@ export default function EnquiryForm({
           </div>
 
           {errors.submit && (
-            <p className="text-xs text-amber-300">{errors.submit}</p>
+            <p className="text-xs text-amber-700">{errors.submit}</p>
           )}
 
           {/* Submit Button */}
           <button
             type="submit"
             disabled={isSending}
-            className="group flex w-full items-center justify-center gap-2.5 rounded-none border-2 border-[#72B840] bg-[#72B840] px-5 py-3 text-xs font-bold uppercase tracking-wider text-white transition-all duration-200 hover:bg-transparent hover:text-[#72B840] focus:outline-none focus:ring-2 focus:ring-[#72B840] focus:ring-offset-2 focus:ring-offset-[#2A3E72] disabled:cursor-not-allowed disabled:opacity-60"
+            className="group flex w-full items-center justify-center gap-2.5 rounded-none border-2 border-[#72B840] bg-[#72B840] px-5 py-3 text-xs font-bold uppercase tracking-wider text-white transition-all duration-200 hover:bg-transparent hover:text-[#72B840] focus:outline-none focus:ring-2 focus:ring-[#72B840] focus:ring-offset-2 focus:ring-offset-white disabled:cursor-not-allowed disabled:opacity-60"
           >
             {isSending ? (
               <>

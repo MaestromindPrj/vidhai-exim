@@ -146,6 +146,38 @@ const structuredData = {
             text: "Not necessarily. If your business needs experienced senior EXIM leadership but does not require a full-time senior manager, Vidhai can provide support on a fixed monthly fee. If your business does not have a dedicated EXIM team, we can also help establish a structured EXIM function.",
           },
         },
+        {
+          "@type": "Question",
+          name: "What is the minimum commitment?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "The minimum engagement period depends on the nature of your requirements and the level of support needed. We will discuss your business needs and agree on a suitable engagement period before starting our services.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "How is the monthly fee decided?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Our monthly fee is based on your business requirements, the volume and complexity of EXIM operations, the level of management support required and the agreed scope of services. We follow a fixed monthly fee structure with complete clarity on the services included.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "Do you handle customs clearance or freight forwarding?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "No. Vidhai provides EXIM management, advisory, supervision and review services. Customs clearance and freight forwarding continue to be handled by your existing Customs House Agent (CHA) and freight forwarders. We work alongside them to improve coordination, compliance and operational efficiency.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "Can my current team carry on as they are?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Absolutely. Your existing EXIM staff, accounts team, CHA and freight forwarders can continue their daily responsibilities. We provide experienced senior-level guidance, supervision and periodic reviews without disrupting your existing working arrangements.",
+          },
+        },
       ],
     },
   ],

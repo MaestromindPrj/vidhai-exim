@@ -17,19 +17,23 @@ const faqs: FAQItem[] = [
   },
   {
     question: "What is the minimum commitment?",
-    answer: null,
+    answer:
+      "The minimum engagement period depends on the nature of your requirements and the level of support needed. We will discuss your business needs and agree on a suitable engagement period before starting our services.",
   },
   {
     question: "How is the monthly fee decided?",
-    answer: null,
+    answer:
+      "Our monthly fee is based on your business requirements, the volume and complexity of EXIM operations, the level of management support required and the agreed scope of services. We follow a fixed monthly fee structure with complete clarity on the services included.",
   },
   {
     question: "Do you handle customs clearance or freight forwarding?",
-    answer: null,
+    answer:
+      "No. Vidhai provides EXIM management, advisory, supervision and review services. Customs clearance and freight forwarding continue to be handled by your existing Customs House Agent (CHA) and freight forwarders. We work alongside them to improve coordination, compliance and operational efficiency.",
   },
   {
     question: "Can my current team carry on as they are?",
-    answer: null,
+    answer:
+      "Absolutely. Your existing EXIM staff, accounts team, CHA and freight forwarders can continue their daily responsibilities. We provide experienced senior-level guidance, supervision and periodic reviews without disrupting your existing working arrangements.",
   },
 ];
 
@@ -43,7 +47,7 @@ export default function FAQ() {
   return (
     <section
       id="faq"
-      className="flex min-h-svh flex-col justify-center bg-[#2A3E72] pt-24 pb-16 text-white"
+      className="flex min-h-svh flex-col justify-center bg-white pt-24 pb-16 text-slate-900"
     >
       <div className="mx-auto w-full max-w-[1480px] px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
@@ -55,7 +59,7 @@ export default function FAQ() {
             transition={{ duration: 0.45 }}
             className="lg:col-span-5"
           >
-            <h2 className="text-4xl font-extrabold uppercase leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-[3.25rem]">
+            <h2 className="text-4xl font-extrabold uppercase leading-[1.08] tracking-tight text-[#2A3E72] sm:text-5xl lg:text-[3.25rem]">
               Before You Get Started With Vidhai EXIM
             </h2>
           </motion.div>
@@ -67,7 +71,7 @@ export default function FAQ() {
               return (
                 <div
                   key={faq.question}
-                  className="overflow-hidden rounded-none border border-white/15 bg-[#223462] transition-colors hover:border-white/30"
+                  className="overflow-hidden rounded-none border border-slate-200 bg-[#F8F9FA] transition-colors hover:border-slate-300"
                 >
                   <button
                     type="button"
@@ -75,11 +79,11 @@ export default function FAQ() {
                     aria-expanded={isOpen}
                     className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left focus:outline-none sm:px-6 sm:py-5"
                   >
-                    <span className="text-sm font-bold uppercase tracking-wide text-white">
+                    <span className="text-sm font-bold uppercase tracking-wide text-[#2A3E72]">
                       {faq.question}
                     </span>
                     <ChevronDown
-                      className={`h-4 w-4 shrink-0 text-slate-300 transition-transform duration-200 ${
+                      className={`h-4 w-4 shrink-0 text-slate-500 transition-transform duration-200 ${
                         isOpen ? "rotate-180 text-[#72B840]" : ""
                       }`}
                     />
@@ -94,17 +98,17 @@ export default function FAQ() {
                         transition={{ duration: 0.22, ease: "easeInOut" }}
                         className="overflow-hidden"
                       >
-                        <div className="border-t border-white/10 px-5 pb-5 pt-4 text-sm leading-relaxed text-slate-200 sm:px-6">
+                        <div className="border-t border-slate-200 bg-white px-5 pb-5 pt-4 text-sm leading-relaxed text-slate-600 sm:px-6">
                           {faq.answer ? (
                             <div className="space-y-3 whitespace-pre-line">
                               {faq.answer}
                             </div>
                           ) : (
-                            <p className="text-slate-200">
+                            <p className="text-slate-600">
                               Please book a{" "}
                               <a
-                                href="#contact-form"
-                                className="font-semibold text-[#72B840] underline underline-offset-2 hover:text-white"
+                                href="#hero-form"
+                                className="font-semibold text-[#72B840] underline underline-offset-2 hover:text-[#5FA031]"
                               >
                                 free 30-minute EXIM discussion
                               </a>{" "}

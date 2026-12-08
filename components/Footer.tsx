@@ -17,17 +17,17 @@ export default function Footer() {
   const [openModal, setOpenModal] = useState<LegalModal>(null);
 
   return (
-    <footer className="border-t border-white/15 bg-[#2A3E72] text-white">
+    <footer className="border-t border-slate-200 bg-white text-slate-900">
       <div className="mx-auto max-w-[1480px] px-4 pt-16 pb-10 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-12">
           {/* Intro & CTA */}
           <div className="lg:col-span-5">
-            <p className="max-w-sm text-base font-medium leading-relaxed text-slate-100">
+            <p className="max-w-sm text-base font-medium leading-relaxed text-slate-700">
               Have an EXIM requirement to discuss? We&apos;re here to help you
               find the right way forward.
             </p>
             <a
-              href="#contact-form"
+              href="#hero-form"
               className="mt-6 inline-flex items-center gap-2 rounded-none border-2 border-[#72B840] bg-[#72B840] px-4 py-2 text-xs font-bold uppercase tracking-wider text-white transition-all duration-200 hover:bg-transparent hover:text-[#72B840]"
             >
               <span>Get in Touch</span>
@@ -37,7 +37,7 @@ export default function Footer() {
 
           {/* Links */}
           <div className="lg:col-span-2">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-slate-300">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400">
               Links
             </h3>
             <ul className="mt-4 space-y-2.5">
@@ -45,7 +45,7 @@ export default function Footer() {
                 <li key={link.label}>
                   <a
                     href={link.href}
-                    className="text-xs font-semibold uppercase tracking-wider text-slate-100 transition-colors hover:text-[#72B840]"
+                    className="text-xs font-semibold uppercase tracking-wider text-[#2A3E72] transition-colors hover:text-[#72B840]"
                   >
                     {link.label}
                   </a>
@@ -56,14 +56,14 @@ export default function Footer() {
 
           {/* Social */}
           <div className="lg:col-span-2">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-slate-300">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400">
               Social
             </h3>
             <ul className="mt-4 space-y-2.5">
               <li>
                 <a
                   href="mailto:info@vidhaiexim.com"
-                  className="text-xs font-semibold uppercase tracking-wider text-slate-100 transition-colors hover:text-[#72B840]"
+                  className="text-xs font-semibold uppercase tracking-wider text-[#2A3E72] transition-colors hover:text-[#72B840]"
                 >
                   Email
                 </a>
@@ -73,7 +73,7 @@ export default function Footer() {
                   href="https://www.linkedin.com/in/shanmugam-exim"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-xs font-semibold uppercase tracking-wider text-slate-100 transition-colors hover:text-[#72B840]"
+                  className="text-xs font-semibold uppercase tracking-wider text-[#2A3E72] transition-colors hover:text-[#72B840]"
                 >
                   LinkedIn
                 </a>
@@ -83,11 +83,11 @@ export default function Footer() {
 
           {/* Address */}
           <div className="lg:col-span-3">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-slate-300">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400">
               Address
             </h3>
-            <address className="mt-4 not-italic text-sm leading-relaxed text-slate-200">
-              <p className="font-semibold text-white">
+            <address className="mt-4 not-italic text-sm leading-relaxed text-slate-600">
+              <p className="font-semibold text-[#2A3E72]">
                 Vidhai Exim Consulting LLP
               </p>
               <p className="mt-1">
@@ -104,24 +104,24 @@ export default function Footer() {
         </div>
 
         {/* Large Brand Wordmark & Legal Links */}
-        <div className="mt-14 border-t border-white/15 pt-8">
-          <div className="select-none text-center text-4xl font-black uppercase tracking-tight text-white sm:text-6xl md:text-7xl lg:text-8xl">
+        <div className="mt-14 border-t border-slate-200 pt-8">
+          <div className="select-none text-center text-4xl font-black uppercase tracking-tight text-black sm:text-6xl md:text-7xl lg:text-8xl">
             VIDHAI EXIM
           </div>
-          <div className="mt-6 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-5 text-xs text-slate-300 sm:flex-row">
+          <div className="mt-6 flex flex-col items-center justify-between gap-3 border-t border-slate-200 pt-5 text-xs text-slate-500 sm:flex-row">
             <p>&copy; 2026 Vidhai Exim Consulting LLP. All rights reserved.</p>
             <div className="flex items-center gap-6">
               <button
                 type="button"
                 onClick={() => setOpenModal("terms")}
-                className="font-semibold uppercase tracking-wider text-slate-200 transition-colors hover:text-[#72B840]"
+                className="font-semibold uppercase tracking-wider text-[#2A3E72] transition-colors hover:text-[#72B840]"
               >
                 Terms &amp; Conditions
               </button>
               <button
                 type="button"
                 onClick={() => setOpenModal("privacy")}
-                className="font-semibold uppercase tracking-wider text-slate-200 transition-colors hover:text-[#72B840]"
+                className="font-semibold uppercase tracking-wider text-[#2A3E72] transition-colors hover:text-[#72B840]"
               >
                 Privacy Policy
               </button>

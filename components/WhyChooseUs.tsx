@@ -29,7 +29,7 @@ export default function WhyChooseUs() {
   return (
     <section
       id="why-us"
-      className="flex min-h-svh flex-col justify-center bg-[#2A3E72] pt-24 pb-16 text-white"
+      className="flex min-h-svh flex-col justify-center bg-white pt-24 pb-16 text-slate-900"
     >
       <div className="mx-auto w-full max-w-[1480px] px-4 sm:px-6 lg:px-8">
         <motion.div
@@ -39,12 +39,12 @@ export default function WhyChooseUs() {
           transition={{ duration: 0.45 }}
           className="max-w-3xl"
         >
-          <h2 className="text-4xl font-extrabold uppercase leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-[3.25rem]">
+          <h2 className="text-4xl font-extrabold uppercase leading-[1.08] tracking-tight text-[#2A3E72] sm:text-5xl lg:text-[3.25rem]">
             Experience You Can Rely On. Guidance You Can Put Into Practice.
           </h2>
         </motion.div>
 
-        <div className="mt-14 grid grid-cols-1 divide-y divide-white/15 border-y border-white/15 sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x">
+        <div className="mt-14 grid grid-cols-1 divide-y divide-slate-200 border-y border-slate-200 sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x">
           {pillars.map((pillar, idx) => (
             <motion.div
               key={pillar.title}
@@ -56,11 +56,11 @@ export default function WhyChooseUs() {
             >
               <div>
                 <span className="inline-block h-1 w-8 rounded-none bg-[#72B840]" />
-                <h3 className="mt-4 text-sm font-bold uppercase tracking-wide text-white">
+                <h3 className="mt-4 text-sm font-bold uppercase tracking-wide text-[#2A3E72]">
                   {pillar.title}
                 </h3>
               </div>
-              <p className="mt-6 text-sm leading-relaxed text-slate-200">
+              <p className="mt-6 text-sm leading-relaxed text-slate-600">
                 {pillar.description}
               </p>
             </motion.div>

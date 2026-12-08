@@ -6,17 +6,16 @@ import { Menu, X } from "lucide-react";
 const navLinks = [
   { label: "About", href: "#about", id: "about" },
   { label: "Services", href: "#services", id: "services" },
-  { label: "Solutions", href: "#solutions", id: "solutions" },
   { label: "Why Us", href: "#why-us", id: "why-us" },
   { label: "Testimonials", href: "#testimonials", id: "testimonials" },
   { label: "FAQ", href: "#faq", id: "faq" },
+  { label: "Get in Touch", href: "#contact", id: "contact" },
 ];
 
 export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState("");
-  const [inContact, setInContact] = useState(false);
   const headerRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
@@ -43,14 +42,7 @@ export default function Navbar() {
       const nextScrolled = progress >= 0.45;
       setScrolled((prev) => (prev === nextScrolled ? prev : nextScrolled));
 
-      const contactEl = document.getElementById("contact");
-      const contactVisible = Boolean(
-        contactEl &&
-          contactEl.getBoundingClientRect().top <= window.innerHeight * 0.8
-      );
-      setInContact((prev) => (prev === contactVisible ? prev : contactVisible));
-
-      if (y < 40 || contactVisible) {
+      if (y < 40) {
         setActiveSection((prev) => (prev === "" ? prev : ""));
         return;
       }
@@ -113,13 +105,11 @@ export default function Navbar() {
                 key={link.href}
                 href={link.href}
                 className={`whitespace-nowrap text-xs font-semibold uppercase tracking-wider transition-colors duration-200 xl:text-sm ${
-                  inContact
-                    ? "text-slate-700"
-                    : isActive
-                      ? "text-[#72B840]"
-                      : scrolled
-                        ? "text-slate-700 hover:text-[#72B840]"
-                        : "text-white/95 drop-shadow-sm hover:text-[#72B840]"
+                  isActive
+                    ? "text-[#72B840]"
+                    : scrolled
+                      ? "text-slate-700 hover:text-[#72B840]"
+                      : "text-white/95 drop-shadow-sm hover:text-[#72B840]"
                 }`}
               >
                 {link.label}
@@ -131,7 +121,7 @@ export default function Navbar() {
         {/* Desktop CTA */}
         <div className="hidden lg:block">
           <a
-            href="#contact-form"
+            href="#hero-form"
             className={`inline-flex items-center justify-center rounded-none border-2 border-[#72B840] bg-[#72B840] px-4 py-2 text-xs font-semibold uppercase tracking-wider text-white transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-[#72B840] focus:ring-offset-2 focus:ring-offset-white ${
               scrolled
                 ? "hover:bg-transparent hover:text-[#72B840]"
@@ -180,7 +170,7 @@ export default function Navbar() {
               );
             })}
             <a
-              href="#contact-form"
+              href="#hero-form"
               onClick={handleLinkClick}
               className="mt-2 inline-flex w-full items-center justify-center rounded-none border-2 border-[#72B840] bg-[#72B840] px-4 py-2.5 text-xs font-semibold uppercase tracking-wider text-white transition-all duration-200 hover:bg-transparent hover:text-[#72B840]"
             >

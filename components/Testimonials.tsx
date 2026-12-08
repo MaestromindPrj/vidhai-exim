@@ -40,7 +40,7 @@ export default function Testimonials() {
   return (
     <section
       id="testimonials"
-      className="flex min-h-svh flex-col justify-center bg-white pt-24 pb-16 text-slate-900"
+      className="flex min-h-svh flex-col justify-center bg-[#2A3E72] pt-24 pb-16 text-white"
     >
       <div className="mx-auto w-full max-w-[1480px] px-4 sm:px-6 lg:px-8">
         <motion.div
@@ -50,7 +50,7 @@ export default function Testimonials() {
           transition={{ duration: 0.45 }}
           className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end"
         >
-          <h2 className="max-w-2xl text-4xl font-extrabold uppercase leading-[1.08] tracking-tight text-[#2A3E72] sm:text-5xl lg:text-[3.25rem]">
+          <h2 className="max-w-2xl text-4xl font-extrabold uppercase leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-[3.25rem]">
             Trusted Guidance. Real Experiences.
           </h2>
 
@@ -60,7 +60,7 @@ export default function Testimonials() {
               type="button"
               onClick={handlePrev}
               aria-label="Previous testimonial"
-              className="flex h-11 w-11 items-center justify-center rounded-none border border-[#2A3E72] bg-white text-[#2A3E72] transition-colors hover:bg-[#2A3E72] hover:text-white focus:outline-none focus:ring-2 focus:ring-[#72B840]"
+              className="flex h-11 w-11 items-center justify-center rounded-none border border-white/30 bg-transparent text-white transition-colors hover:bg-white hover:text-[#2A3E72] focus:outline-none focus:ring-2 focus:ring-[#72B840]"
             >
               <ArrowLeft className="h-4 w-4" />
             </button>
@@ -68,7 +68,7 @@ export default function Testimonials() {
               type="button"
               onClick={handleNext}
               aria-label="Next testimonial"
-              className="flex h-11 w-11 items-center justify-center rounded-none bg-[#2A3E72] text-white transition-colors hover:bg-[#72B840] focus:outline-none focus:ring-2 focus:ring-[#72B840]"
+              className="flex h-11 w-11 items-center justify-center rounded-none bg-[#72B840] text-white transition-colors hover:bg-[#5FA031] focus:outline-none focus:ring-2 focus:ring-[#72B840]"
             >
               <ArrowRight className="h-4 w-4" />
             </button>
@@ -83,20 +83,20 @@ export default function Testimonials() {
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.3 }}
-              className="flex flex-col justify-between rounded-none bg-[#2A3E72] p-7 shadow-lg sm:p-9"
+              className="flex flex-col justify-between rounded-none bg-white p-7 text-slate-800 shadow-lg sm:p-9"
             >
               <div>
                 <Quote className="h-7 w-7 text-[#72B840]" aria-hidden="true" />
-                <p className="mt-5 text-base font-medium leading-relaxed text-slate-100 sm:text-lg">
+                <p className="mt-5 text-base font-medium leading-relaxed text-slate-700 sm:text-lg">
                   {item.quote}
                 </p>
               </div>
 
-              <footer className="mt-8 border-t border-white/15 pt-5">
-                <p className="text-sm font-bold uppercase tracking-wider text-white">
+              <footer className="mt-8 border-t border-slate-200 pt-5">
+                <p className="text-sm font-bold uppercase tracking-wider text-[#2A3E72]">
                   {item.client}
                 </p>
-                <p className="mt-0.5 text-xs font-medium text-slate-300">
+                <p className="mt-0.5 text-xs font-medium text-slate-500">
                   {item.location}
                 </p>
               </footer>
