@@ -44,7 +44,7 @@ export default function WhyChooseUs() {
           </h2>
         </motion.div>
 
-        <div className="mt-14 grid grid-cols-1 divide-y divide-slate-200 border-y border-slate-200 sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x">
+        <div className="mt-14 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {pillars.map((pillar, idx) => (
             <motion.div
               key={pillar.title}
@@ -52,15 +52,15 @@ export default function WhyChooseUs() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.4, delay: idx * 0.07 }}
-              className="flex flex-col justify-between py-8 sm:px-6 lg:py-10 first:sm:pl-0 last:lg:pr-0"
+              className="flex flex-col justify-between rounded-none border border-[#2A3E72] bg-[#2A3E72] p-7 text-white transition-colors hover:border-[#72B840]"
             >
               <div>
                 <span className="inline-block h-1 w-8 rounded-none bg-[#72B840]" />
-                <h3 className="mt-4 text-sm font-bold uppercase tracking-wide text-[#2A3E72]">
+                <h3 className="mt-4 text-sm font-bold uppercase tracking-wide text-white">
                   {pillar.title}
                 </h3>
               </div>
-              <p className="mt-6 text-sm leading-relaxed text-slate-600">
+              <p className="mt-6 text-sm leading-relaxed text-slate-200">
                 {pillar.description}
               </p>
             </motion.div>
