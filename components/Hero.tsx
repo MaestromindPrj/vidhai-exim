@@ -24,21 +24,21 @@ export default function Hero({ selectedService, onServiceChange }: HeroProps) {
             transition={{ duration: 0.5, ease: "easeOut" }}
             className="lg:col-span-6"
           >
-            <h1 className="text-4xl font-extrabold uppercase leading-[1.06] tracking-tight text-white drop-shadow-md sm:text-5xl lg:text-[3.25rem] xl:text-[3.75rem]">
+            <h1 className="text-4xl font-extrabold uppercase leading-[1.28] tracking-wide text-white drop-shadow-md sm:text-5xl lg:text-[3.15rem] xl:text-[3.5rem]">
               Experienced EXIM Management for Importers and Exporters.
             </h1>
 
-            <p className="mt-4 inline-block border-l-4 border-[#72B840] bg-[#2A3E72]/90 px-4 py-2 text-lg font-extrabold uppercase tracking-wide text-[#72B840] drop-shadow sm:text-xl">
+            <p className="mt-7 inline-block border-l-4 border-[#72B840] bg-[#2A3E72]/90 px-4 py-2 text-lg font-extrabold uppercase tracking-wider text-[#72B840] drop-shadow sm:text-xl">
               Save Money. Stay Compliant.
             </p>
 
-            <p className="mt-5 max-w-xl text-base leading-relaxed text-white/95 drop-shadow sm:text-lg">
+            <p className="mt-7 max-w-xl text-base leading-[1.9] tracking-[0.015em] text-white/95 drop-shadow sm:text-lg">
               Get experienced senior EXIM leadership to plan, review and guide
               your import-export operations on a fixed monthly fee, working
               alongside your existing team and CHA.
             </p>
 
-            <div className="mt-7 inline-flex items-center gap-3 rounded-none border border-white/35 bg-white/10 px-4 py-3 shadow-lg backdrop-blur-md">
+            <div className="mt-9 inline-flex items-center gap-3 rounded-none border border-white/35 bg-white/10 px-4 py-3 shadow-lg backdrop-blur-md">
               <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-none bg-[#72B840] text-white">
                 <Award className="h-5 w-5" />
               </span>
