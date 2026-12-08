@@ -64,14 +64,14 @@ export default function SpecificRequirements() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.45 }}
-          className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end"
+          className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start"
         >
           <div className="lg:col-span-7">
             <h2 className="text-4xl font-extrabold uppercase leading-[1.08] tracking-tight text-[#2A3E72] sm:text-5xl lg:text-[3.25rem]">
               Need Help With a Specific Import/Export Project or Notice?
             </h2>
           </div>
-          <div className="lg:col-span-5">
+          <div className="lg:col-span-5 lg:pt-1.5">
             <p className="text-sm leading-relaxed text-slate-600 sm:text-base">
               Apart from our ongoing EXIM management services, we also support
               businesses with specific EXIM requirements.
