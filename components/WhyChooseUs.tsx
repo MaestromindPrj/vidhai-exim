@@ -52,7 +52,7 @@ export default function WhyChooseUs() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.4, delay: idx * 0.07 }}
-              className="flex flex-col justify-between rounded-none border border-[#2A3E72] bg-[#2A3E72] p-7 text-white transition-colors hover:border-[#72B840]"
+              className="flex flex-col rounded-none border border-[#2A3E72] bg-[#2A3E72] p-7 text-white transition-colors hover:border-[#72B840]"
             >
               <div>
                 <span className="inline-block h-1 w-8 rounded-none bg-[#72B840]" />
@@ -60,7 +60,7 @@ export default function WhyChooseUs() {
                   {pillar.title}
                 </h3>
               </div>
-              <p className="mt-6 text-sm leading-relaxed text-slate-200">
+              <p className="mt-4 text-sm leading-relaxed text-slate-200">
                 {pillar.description}
               </p>
             </motion.div>

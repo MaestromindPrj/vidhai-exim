@@ -27,10 +27,7 @@ export default function FinalCTA() {
             transition={{ duration: 0.45 }}
             className="lg:col-span-6"
           >
-            <p className="text-xs font-bold uppercase tracking-widest text-[#72B840]">
-              Get in Touch
-            </p>
-            <h2 className="mt-3 text-4xl font-extrabold uppercase leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-[3.25rem]">
+            <h2 className="text-4xl font-extrabold uppercase leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-[3.25rem]">
               Looking for Experienced EXIM Management for Your Business?
             </h2>
 

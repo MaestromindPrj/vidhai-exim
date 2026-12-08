@@ -71,7 +71,7 @@ export default function FAQ() {
               return (
                 <div
                   key={faq.question}
-                  className="overflow-hidden rounded-none border border-slate-200 bg-[#F8F9FA] transition-colors hover:border-slate-300"
+                  className="overflow-hidden rounded-none border border-[#2A3E72] bg-[#2A3E72] transition-colors hover:border-[#72B840]"
                 >
                   <button
                     type="button"
@@ -79,11 +79,11 @@ export default function FAQ() {
                     aria-expanded={isOpen}
                     className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left focus:outline-none sm:px-6 sm:py-5"
                   >
-                    <span className="text-sm font-bold uppercase tracking-wide text-[#2A3E72]">
+                    <span className="text-sm font-bold uppercase tracking-wide text-white">
                       {faq.question}
                     </span>
                     <ChevronDown
-                      className={`h-4 w-4 shrink-0 text-slate-500 transition-transform duration-200 ${
+                      className={`h-4 w-4 shrink-0 text-slate-300 transition-transform duration-200 ${
                         isOpen ? "rotate-180 text-[#72B840]" : ""
                       }`}
                     />
@@ -98,17 +98,17 @@ export default function FAQ() {
                         transition={{ duration: 0.22, ease: "easeInOut" }}
                         className="overflow-hidden"
                       >
-                        <div className="border-t border-slate-200 bg-white px-5 pb-5 pt-4 text-sm leading-relaxed text-slate-600 sm:px-6">
+                        <div className="border-t border-white/15 bg-[#223462] px-5 pb-5 pt-4 text-sm leading-relaxed text-slate-200 sm:px-6">
                           {faq.answer ? (
                             <div className="space-y-3 whitespace-pre-line">
                               {faq.answer}
                             </div>
                           ) : (
-                            <p className="text-slate-600">
+                            <p className="text-slate-200">
                               Please book a{" "}
                               <a
                                 href="#hero-form"
-                                className="font-semibold text-[#72B840] underline underline-offset-2 hover:text-[#5FA031]"
+                                className="font-semibold text-[#72B840] underline underline-offset-2 hover:text-white"
                               >
                                 free 30-minute EXIM discussion
                               </a>{" "}
