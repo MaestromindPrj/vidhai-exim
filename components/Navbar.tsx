@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect } from "react";
 import { Menu, X } from "lucide-react";
 
 const navLinks = [
@@ -16,7 +16,6 @@ export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState("");
-  const headerRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
     let rafId = 0;
@@ -24,22 +23,7 @@ export default function Navbar() {
     const updateOnScroll = () => {
       rafId = 0;
       const y = window.scrollY;
-      const progress = Math.min(Math.max(y / 160, 0), 1);
-
-      if (headerRef.current) {
-        const el = headerRef.current;
-        el.style.backgroundColor = `rgba(255, 255, 255, ${(progress * 0.85).toFixed(3)})`;
-        const blurValue = `blur(${(progress * 12).toFixed(1)}px)`;
-        el.style.backdropFilter = blurValue;
-        el.style.setProperty("-webkit-backdrop-filter", blurValue);
-        el.style.borderBottomColor = `rgba(226, 232, 240, ${(progress * 0.9).toFixed(3)})`;
-        el.style.boxShadow =
-          progress > 0.1
-            ? `0 4px 16px rgba(15, 23, 42, ${(progress * 0.08).toFixed(3)})`
-            : "none";
-      }
-
-      const nextScrolled = progress >= 0.45;
+      const nextScrolled = y > 24;
       setScrolled((prev) => (prev === nextScrolled ? prev : nextScrolled));
 
       if (y < 40) {
@@ -79,8 +63,11 @@ export default function Navbar() {
 
   return (
     <header
-      ref={headerRef}
-      className="fixed top-0 left-0 right-0 z-50 w-full border-b border-transparent transition-colors duration-200"
+      className={`fixed top-0 left-0 right-0 z-50 w-full border-b transition-all duration-300 ${
+        scrolled
+          ? "border-slate-200/90 bg-white/85 shadow-md backdrop-blur-md"
+          : "border-transparent bg-transparent"
+      }`}
     >
       <div className="mx-auto flex h-18 max-w-[1480px] items-center justify-between px-4 sm:px-6 lg:px-8">
         {/* Brand */}

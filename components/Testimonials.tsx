@@ -79,10 +79,9 @@ export default function Testimonials() {
           {orderedTestimonials.map((item) => (
             <motion.blockquote
               key={item.client}
-              layout
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.3 }}
+              transition={{ duration: 0.25 }}
               className="flex flex-col justify-between rounded-none bg-white p-7 text-slate-800 shadow-lg sm:p-9"
             >
               <div>

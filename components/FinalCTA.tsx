@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { motion } from "framer-motion";
 import { ArrowUpRight, ExternalLink, Mail, MapPin } from "lucide-react";
 
@@ -10,6 +11,7 @@ const MAPS_EMBED_URL =
   "https://maps.google.com/maps?q=Sree%20Narayana%20Complex,%2029,%20Velachery%20Main%20Rd,%20Velachery,%20Chennai%20600042&t=&z=15&ie=UTF8&iwloc=&output=embed";
 
 export default function FinalCTA() {
+  const [mapActive, setMapActive] = useState(false);
   return (
     <section
       id="contact"
@@ -104,18 +106,37 @@ export default function FinalCTA() {
             transition={{ duration: 0.45, delay: 0.1 }}
             className="lg:col-span-6"
           >
-            <div className="overflow-hidden rounded-none border-2 border-white/20 bg-[#223462] shadow-2xl">
+            <div
+              className="relative overflow-hidden rounded-none border-2 border-white/20 bg-[#223462] shadow-2xl"
+              onMouseLeave={() => setMapActive(false)}
+            >
               <div className="flex items-center justify-between border-b border-white/15 px-4 py-3 text-xs font-bold uppercase tracking-wider text-slate-200">
                 <span>Chennai Office Location</span>
                 <span className="text-[#72B840]">Velachery, Chennai</span>
               </div>
-              <iframe
-                src={MAPS_EMBED_URL}
-                title="Vidhai Exim Consulting LLP — Chennai Office Map"
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                className="h-[360px] w-full border-0 sm:h-[420px]"
-              />
+              <div className="relative">
+                <iframe
+                  src={MAPS_EMBED_URL}
+                  title="Vidhai Exim Consulting LLP — Chennai Office Map"
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  className={`h-[360px] w-full border-0 sm:h-[420px] ${
+                    mapActive ? "pointer-events-auto" : "pointer-events-none"
+                  }`}
+                />
+                {!mapActive && (
+                  <button
+                    type="button"
+                    onClick={() => setMapActive(true)}
+                    className="absolute inset-0 flex items-end justify-end bg-transparent p-3 focus:outline-none"
+                    aria-label="Enable interactive map"
+                  >
+                    <span className="bg-[#2A3E72]/90 px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-white shadow">
+                      Click to interact with map
+                    </span>
+                  </button>
+                )}
+              </div>
             </div>
           </motion.div>
         </div>
