@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import Image from "next/image";
 import { Menu, X } from "lucide-react";
 
 const navLinks = [
@@ -73,11 +74,16 @@ export default function Navbar() {
         {/* Brand */}
         <a
           href="#hero"
-          className={`text-xl font-extrabold tracking-tight uppercase transition-colors focus:outline-none ${
-            scrolled ? "text-black" : "text-white drop-shadow-sm"
-          }`}
+          className="inline-flex items-center focus:outline-none"
         >
-          VIDHAI EXIM
+          <Image
+            src="/images/vidhai-logo.png"
+            alt="Vidhai EXIM Consulting LLP"
+            width={471}
+            height={258}
+            priority
+            className="h-11 w-auto object-contain sm:h-12"
+          />
         </a>
 
         {/* Desktop Nav */}

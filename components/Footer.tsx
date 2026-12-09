@@ -1,12 +1,13 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { ArrowRight, X } from "lucide-react";
 
 const footerLinks = [
-  { label: "Home", href: "#hero" },
   { label: "About", href: "#about" },
   { label: "Services", href: "#services" },
+  { label: "Why Us", href: "#why-us" },
   { label: "Testimonials", href: "#testimonials" },
   { label: "FAQ", href: "#faq" },
 ];
@@ -22,7 +23,16 @@ export default function Footer() {
         <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-12">
           {/* Intro & CTA */}
           <div className="lg:col-span-5">
-            <p className="max-w-sm text-base font-medium leading-relaxed text-slate-700">
+            <a href="#hero" className="inline-block focus:outline-none">
+              <Image
+                src="/images/vidhai-logo.png"
+                alt="Vidhai EXIM Consulting LLP"
+                width={471}
+                height={258}
+                className="h-14 w-auto object-contain"
+              />
+            </a>
+            <p className="mt-4 max-w-sm text-base font-medium leading-relaxed text-slate-700">
               Have an EXIM requirement to discuss? We&apos;re here to help you
               find the right way forward.
             </p>
@@ -103,29 +113,24 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Large Brand Wordmark & Legal Links */}
-        <div className="mt-14 border-t border-slate-200 pt-8">
-          <div className="select-none text-center text-4xl font-black uppercase tracking-tight text-black sm:text-6xl md:text-7xl lg:text-8xl">
-            VIDHAI EXIM
-          </div>
-          <div className="mt-6 flex flex-col items-center justify-between gap-3 border-t border-slate-200 pt-5 text-xs text-slate-500 sm:flex-row">
-            <p>&copy; 2026 Vidhai Exim Consulting LLP. All rights reserved.</p>
-            <div className="flex items-center gap-6">
-              <button
-                type="button"
-                onClick={() => setOpenModal("terms")}
-                className="font-semibold uppercase tracking-wider text-[#2A3E72] transition-colors hover:text-[#72B840]"
-              >
-                Terms &amp; Conditions
-              </button>
-              <button
-                type="button"
-                onClick={() => setOpenModal("privacy")}
-                className="font-semibold uppercase tracking-wider text-[#2A3E72] transition-colors hover:text-[#72B840]"
-              >
-                Privacy Policy
-              </button>
-            </div>
+        {/* Legal Links */}
+        <div className="mt-14 flex flex-col items-center justify-between gap-3 border-t border-slate-200 pt-5 text-xs text-slate-500 sm:flex-row">
+          <p>&copy; 2026 Vidhai Exim Consulting LLP. All rights reserved.</p>
+          <div className="flex items-center gap-6">
+            <button
+              type="button"
+              onClick={() => setOpenModal("terms")}
+              className="font-semibold uppercase tracking-wider text-[#2A3E72] transition-colors hover:text-[#72B840]"
+            >
+              Terms &amp; Conditions
+            </button>
+            <button
+              type="button"
+              onClick={() => setOpenModal("privacy")}
+              className="font-semibold uppercase tracking-wider text-[#2A3E72] transition-colors hover:text-[#72B840]"
+            >
+              Privacy Policy
+            </button>
           </div>
         </div>
       </div>
