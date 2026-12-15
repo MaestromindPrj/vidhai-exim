@@ -190,6 +190,15 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${inter.variable} scroll-smooth`}>
+      <head>
+        <link
+          rel="preload"
+          as="image"
+          href="/images/hero-bg.jpg"
+          fetchPriority="high"
+        />
+        <link rel="preconnect" href="https://calendly.com" />
+      </head>
       <body className="min-h-screen bg-white font-sans text-slate-900 antialiased selection:bg-[#72B840]/20 selection:text-[#2A3E72]">
         <script
           type="application/ld+json"

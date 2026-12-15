@@ -62,6 +62,7 @@ export default function EnquiryForm({
   const [scheduledViaCalendly, setScheduledViaCalendly] = useState(false);
   const [isSending, setIsSending] = useState(false);
   const [showModal, setShowModal] = useState(false);
+  const [calendlyLoaded, setCalendlyLoaded] = useState(false);
   const [pendingData, setPendingData] = useState<PendingSubmission | null>(
     null
   );
@@ -132,6 +133,24 @@ export default function EnquiryForm({
     return () => window.removeEventListener("message", handleMessage);
   }, []);
 
+  useEffect(() => {
+    if (!showModal) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setShowModal(false);
+        setPendingData(null);
+        pendingRef.current = null;
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [showModal]);
+
   const validate = (): FormErrors => {
     const newErrors: FormErrors = {};
     if (!name.trim()) {
@@ -174,6 +193,7 @@ export default function EnquiryForm({
 
     pendingRef.current = submission;
     setPendingData(submission);
+    setCalendlyLoaded(false);
     setShowModal(true);
   };
 
@@ -485,15 +505,15 @@ export default function EnquiryForm({
           role="dialog"
           aria-modal="true"
           aria-labelledby={`${formId}-calendly-title`}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/65 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-[60] flex items-center justify-center bg-black/70 p-4 pt-20 sm:p-6 sm:pt-24"
           onClick={handleCloseModal}
         >
           <div
-            className="flex max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden rounded-none border-2 border-[#2A3E72] bg-white shadow-2xl"
+            className="flex max-h-[82vh] w-full max-w-3xl flex-col overflow-hidden rounded-none border-2 border-[#2A3E72] bg-white shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Modal Navy Header */}
-            <div className="flex items-start justify-between gap-4 border-b border-white/15 bg-[#2A3E72] px-5 py-4 text-white sm:px-6">
+            <div className="flex items-start justify-between gap-4 border-b border-white/15 bg-[#2A3E72] px-5 py-3.5 text-white sm:px-6">
               <div>
                 <p className="text-[11px] font-bold uppercase tracking-widest text-[#72B840]">
                   30-Minute Free EXIM Discussion
@@ -520,10 +540,19 @@ export default function EnquiryForm({
 
             {/* Embedded Calendly Calendar */}
             <div className="relative flex-1 overflow-y-auto bg-white">
+              {!calendlyLoaded && (
+                <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-white text-slate-600">
+                  <Loader2 className="h-7 w-7 animate-spin text-[#2A3E72]" />
+                  <p className="text-xs font-semibold uppercase tracking-wider text-[#2A3E72]">
+                    Loading Available Slots...
+                  </p>
+                </div>
+              )}
               <iframe
                 src={calendlyIframeUrl}
                 title="Schedule a 30-Minute EXIM Discussion"
-                className="h-[580px] w-full border-0 sm:h-[630px]"
+                onLoad={() => setCalendlyLoaded(true)}
+                className="h-[460px] w-full border-0 sm:h-[520px]"
               />
             </div>
 

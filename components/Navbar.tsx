@@ -66,7 +66,7 @@ export default function Navbar() {
     <header
       className={`fixed top-0 left-0 right-0 z-50 w-full border-b transition-all duration-300 ${
         scrolled
-          ? "border-slate-200/90 bg-white/85 shadow-md backdrop-blur-md"
+          ? "border-slate-200/90 bg-white/95 shadow-md"
           : "border-transparent bg-transparent"
       }`}
     >
@@ -143,7 +143,7 @@ export default function Navbar() {
 
       {/* Mobile Drawer */}
       {mobileOpen && (
-        <div className="border-t border-slate-200/80 bg-white/95 backdrop-blur-md px-4 pb-6 pt-4 lg:hidden">
+        <div className="border-t border-slate-200/80 bg-white px-4 pb-6 pt-4 lg:hidden">
           <nav className="flex flex-col space-y-2" aria-label="Mobile">
             {navLinks.map((link) => {
               const isActive = activeSection === link.id;
