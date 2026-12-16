@@ -7,7 +7,7 @@ import { ArrowUpRight, ExternalLink, Mail, MapPin } from "lucide-react";
 const MAPS_SEARCH_URL = "https://maps.app.goo.gl/GpcjpLLHoY1JJbEk9";
 
 const MAPS_EMBED_URL =
-  "https://maps.google.com/maps?q=Sree%20Narayana%20Complex,%2029,%20Velachery%20Main%20Rd,%20Velachery,%20Chennai%20600042&t=&z=15&ie=UTF8&iwloc=&output=embed";
+  "https://maps.google.com/maps?q=VIDHAI%20EXIM%20CONSULTING%20LLP,%20Velachery,%20Chennai&ll=12.9747016,80.220869&z=17&ie=UTF8&iwloc=&output=embed";
 
 export default function FinalCTA() {
   const [mapActive, setMapActive] = useState(false);
