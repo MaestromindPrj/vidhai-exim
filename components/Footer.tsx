@@ -27,7 +27,7 @@ export default function Footer() {
               <Image
                 src="/images/vidhai-logo.png"
                 alt="Vidhai EXIM Consulting LLP"
-                width={471}
+                width={527}
                 height={258}
                 className="h-14 w-auto object-contain"
               />

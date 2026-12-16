@@ -79,7 +79,7 @@ export default function Navbar() {
           <Image
             src="/images/vidhai-logo.png"
             alt="Vidhai EXIM Consulting LLP"
-            width={471}
+            width={527}
             height={258}
             priority
             className="h-11 w-auto object-contain sm:h-12"
