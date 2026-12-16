@@ -4,8 +4,7 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import { ArrowUpRight, ExternalLink, Mail, MapPin } from "lucide-react";
 
-const MAPS_SEARCH_URL =
-  "https://www.google.com/maps/search/?api=1&query=Sree+Narayana+Complex,+29,+Velachery+Main+Rd,+Velachery,+Chennai,+Tamil+Nadu+600042";
+const MAPS_SEARCH_URL = "https://maps.app.goo.gl/GpcjpLLHoY1JJbEk9";
 
 const MAPS_EMBED_URL =
   "https://maps.google.com/maps?q=Sree%20Narayana%20Complex,%2029,%20Velachery%20Main%20Rd,%20Velachery,%20Chennai%20600042&t=&z=15&ie=UTF8&iwloc=&output=embed";
