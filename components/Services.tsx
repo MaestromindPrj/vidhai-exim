@@ -41,8 +41,8 @@ const ongoingServices = [
   },
   {
     number: "03",
-    title: "Part-Time Senior EXIM Manager",
-    formValue: "Part-Time Senior EXIM Manager",
+    title: "Part-Time Senior EXIM Management",
+    formValue: "Part-Time Senior EXIM Management",
     whoFor:
       "Growing importers and exporters who need more involved senior EXIM leadership to establish, manage and strengthen their EXIM function without hiring a full-time senior manager.",
     expectations: [

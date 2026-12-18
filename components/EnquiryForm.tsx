@@ -13,7 +13,7 @@ import {
 const HELP_OPTIONS = [
   "EXIM Health Check",
   "Monthly EXIM Guidance & Review",
-  "Part-Time Senior EXIM Manager",
+  "Part-Time Senior EXIM Management",
   "New Factory & Machinery Imports",
   "Customs Notices & HS Code Disputes",
   "Duty Deferral & Faster Clearances",

@@ -117,7 +117,7 @@ const structuredData = {
             "@type": "Offer",
             itemOffered: {
               "@type": "Service",
-              name: "Part-Time Senior EXIM Manager",
+              name: "Part-Time Senior EXIM Management",
               description:
                 "Senior EXIM leadership to establish, manage, and strengthen your EXIM function without hiring a full-time senior manager.",
             },
