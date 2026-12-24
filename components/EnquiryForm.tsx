@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef, FormEvent } from "react";
+import { createPortal } from "react-dom";
 import {
   AlertTriangle,
   ArrowUpRight,
@@ -499,83 +500,86 @@ export default function EnquiryForm({
         </form>
       </div>
 
-      {/* Custom Sharp-Edged Branded Calendly Modal (Option 1) */}
-      {showModal && pendingData && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby={`${formId}-calendly-title`}
-          className="fixed inset-0 z-[60] flex items-center justify-center bg-black/70 p-4 pt-20 sm:p-6 sm:pt-24"
-          onClick={handleCloseModal}
-        >
+      {/* Custom Sharp-Edged Branded Calendly Modal (rendered via portal to escape Hero z-10) */}
+      {showModal &&
+        pendingData &&
+        createPortal(
           <div
-            className="flex max-h-[82vh] w-full max-w-3xl flex-col overflow-hidden rounded-none border-2 border-[#2A3E72] bg-white shadow-2xl"
-            onClick={(e) => e.stopPropagation()}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby={`${formId}-calendly-title`}
+            className="fixed inset-0 z-[100] flex items-center justify-center bg-black/70 p-3 sm:p-6"
+            onClick={handleCloseModal}
           >
-            {/* Modal Navy Header */}
-            <div className="flex items-start justify-between gap-4 border-b border-white/15 bg-[#2A3E72] px-5 py-3.5 text-white sm:px-6">
-              <div>
-                <p className="text-[11px] font-bold uppercase tracking-widest text-[#72B840]">
-                  30-Minute Free EXIM Discussion
-                </p>
-                <h3
-                  id={`${formId}-calendly-title`}
-                  className="mt-0.5 text-base font-extrabold uppercase tracking-tight text-white sm:text-lg"
-                >
-                  Select Your Preferred Date &amp; Time
-                </h3>
-                <p className="mt-1 text-xs text-slate-300">
-                  {pendingData.name} &middot; {pendingData.helpWith}
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={handleCloseModal}
-                aria-label="Close scheduling modal"
-                className="rounded-none p-1.5 text-slate-300 transition-colors hover:bg-white/10 hover:text-white"
-              >
-                <X className="h-5 w-5" />
-              </button>
-            </div>
-
-            {/* Embedded Calendly Calendar */}
-            <div className="relative flex-1 overflow-y-auto bg-white">
-              {!calendlyLoaded && (
-                <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-white text-slate-600">
-                  <Loader2 className="h-7 w-7 animate-spin text-[#2A3E72]" />
-                  <p className="text-xs font-semibold uppercase tracking-wider text-[#2A3E72]">
-                    Loading Available Slots...
+            <div
+              className="flex h-[88dvh] max-h-[720px] w-full max-w-3xl flex-col overflow-hidden rounded-none border-2 border-[#2A3E72] bg-white shadow-2xl sm:h-[85dvh]"
+              onClick={(e) => e.stopPropagation()}
+            >
+              {/* Modal Navy Header */}
+              <div className="flex shrink-0 items-start justify-between gap-4 border-b border-white/15 bg-[#2A3E72] px-4 py-3 text-white sm:px-6 sm:py-3.5">
+                <div>
+                  <p className="text-[11px] font-bold uppercase tracking-widest text-[#72B840]">
+                    30-Minute Free EXIM Discussion
+                  </p>
+                  <h3
+                    id={`${formId}-calendly-title`}
+                    className="mt-0.5 text-sm font-extrabold uppercase tracking-tight text-white sm:text-lg"
+                  >
+                    Select Your Preferred Date &amp; Time
+                  </h3>
+                  <p className="mt-1 text-xs text-slate-300">
+                    {pendingData.name} &middot; {pendingData.helpWith}
                   </p>
                 </div>
-              )}
-              <iframe
-                src={calendlyIframeUrl}
-                title="Schedule a 30-Minute EXIM Discussion"
-                onLoad={() => setCalendlyLoaded(true)}
-                className="h-[460px] w-full border-0 sm:h-[520px]"
-              />
-            </div>
+                <button
+                  type="button"
+                  onClick={handleCloseModal}
+                  aria-label="Close scheduling modal"
+                  className="rounded-none p-1.5 text-slate-300 transition-colors hover:bg-white/10 hover:text-white"
+                >
+                  <X className="h-5 w-5" />
+                </button>
+              </div>
 
-            {/* Footer fallback */}
-            <div className="flex flex-col items-center justify-between gap-2 border-t border-slate-200 bg-slate-50 px-5 py-3 text-xs text-slate-600 sm:flex-row sm:px-6">
-              <span>
-                Your enquiry details are pre-filled. Pick a slot above to
-                confirm.
-              </span>
-              <button
-                type="button"
-                onClick={handleSendWithoutCalendly}
-                disabled={isSending}
-                className="font-bold uppercase tracking-wider text-[#2A3E72] underline underline-offset-2 transition-colors hover:text-[#72B840] disabled:opacity-50"
-              >
-                {isSending
-                  ? "Sending..."
-                  : "Submit Enquiry Without Picking a Time"}
-              </button>
+              {/* Embedded Calendly Calendar */}
+              <div className="relative min-h-0 flex-1 bg-white">
+                {!calendlyLoaded && (
+                  <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-white text-slate-600">
+                    <Loader2 className="h-7 w-7 animate-spin text-[#2A3E72]" />
+                    <p className="text-xs font-semibold uppercase tracking-wider text-[#2A3E72]">
+                      Loading Available Slots...
+                    </p>
+                  </div>
+                )}
+                <iframe
+                  src={calendlyIframeUrl}
+                  title="Schedule a 30-Minute EXIM Discussion"
+                  onLoad={() => setCalendlyLoaded(true)}
+                  className="h-full w-full border-0"
+                />
+              </div>
+
+              {/* Footer fallback */}
+              <div className="flex shrink-0 flex-col items-center justify-between gap-2 border-t border-slate-200 bg-slate-50 px-4 py-3 text-center text-xs text-slate-600 sm:flex-row sm:px-6 sm:text-left">
+                <span>
+                  Your enquiry details are pre-filled. Pick a slot above to
+                  confirm.
+                </span>
+                <button
+                  type="button"
+                  onClick={handleSendWithoutCalendly}
+                  disabled={isSending}
+                  className="font-bold uppercase tracking-wider text-[#2A3E72] underline underline-offset-2 transition-colors hover:text-[#72B840] disabled:opacity-50"
+                >
+                  {isSending
+                    ? "Sending..."
+                    : "Submit Enquiry Without Picking a Time"}
+                </button>
+              </div>
             </div>
-          </div>
-        </div>
-      )}
+          </div>,
+          document.body
+        )}
     </>
   );
 }
